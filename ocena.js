@@ -95,6 +95,7 @@
     if (sciezka === '/zyje') trasa = '/api/zyje';
     else if (sciezka === '/v1/stt/klucz') { trasa = '/api/klucz'; tresc = cialo || '{}'; }
     else if (sciezka === '/json/v1/messages') { trasa = '/api/ocena'; try { tresc = JSON.stringify({ tresc: JSON.parse(cialo).messages[0].content }); } catch { tresc = '{}'; } }
+    else if (sciezka === '/api/postep') { trasa = '/api/postep'; tresc = cialo || ''; }
     else return Promise.resolve({ kod: 204, tresc: '' }); // /gotowa i /v1/stt/zuzycie dotyczą tylko Łącznika w telefonie
     const ac = new AbortController();
     const zegar = setTimeout(() => ac.abort(), czasMs);
@@ -188,6 +189,23 @@
     L.wyslijZuzycie();
   };
 
+  // ---------- Wspólny postęp Mai (postep.js) ----------
+  // Plik postępu leży na serwerze Przepytywanki na laptopie (kod\serwer, /api/postep), ten sam dla strony i aplikacji. W przeglądarce idzie
+  // z hasłem z linku; w aplikacji przez most Javy (cel „serwer”: Tailscale Funnel z hasłem z budowy, bez sekretu Łącznika). cialo puste = GET.
+  L.postep = async function (cialo) {
+    await L.gotowe;
+    const czas = 30000;
+    if (most()) {
+      return new Promise((gotowe) => {
+        const id = 'p' + (++nr);
+        const zegar = setTimeout(() => { czekajace.delete(id); gotowe({ kod: 0, tresc: 'za długo' }); }, czas + 500);
+        czekajace.set(id, { gotowe, zegar });
+        try { most().zapytaj(id, 'serwer', '/api/postep', cialo || '', 4000, czas); } catch (e) { czekajace.delete(id); clearTimeout(zegar); gotowe({ kod: 0, tresc: String(e) }); }
+      });
+    }
+    if (!trybWww()) return { kod: 0, tresc: 'bez serwera' };
+    return doSerwera('/api/postep', cialo, czas);
+  };
   // ---------- Klucz do mowy (Soniox) ----------
   // Klucz czeka na użycie 5 minut (Łącznik: 10–600 s), więc w tle wystarczy nowy co 4 minuty. Strona uznaje go za świeży o 30 s krócej.
   const KLUCZ_SEKUNDY = 300;

@@ -19,6 +19,9 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
   const czas = (n, z) => { const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wz-czas-" + n)); return isFinite(v) ? v : z; };
   const AKTYWNE = "button, a[href], input, select, textarea, label, [role=button], [role=menuitem], [role=switch], [tabindex]";
   const wPolu = (el) => Boolean(el && el.closest && el.closest("input, textarea, select, [contenteditable=true]"));
+  // Skala strony (zoom na <html>, część „Skala okna” niżej): getBoundingClientRect, clientX i innerWidth są w pikselach ekranu,
+  // a left i top rzeczy z position: fixed w pikselach strony, więc przed ustawieniem dzielimy je przez skalę.
+  const zs = () => document.documentElement.currentCSSZoom || 1;
 
   // Dymek (D-075, D-077): rzecz z data-dymek pokazuje go po 250 ms pod kursorem, a z klawiatury od razu przy fokusie. Stoi na środku
   // pod rzeczą, a bez miejsca na środku nad nią. Kursor może na niego wjechać, Escape go chowa (WCAG 1.4.13), czytnik ekranu dostaje tekst.
@@ -31,10 +34,10 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
     Object.assign(dymek.style, { position: "fixed", left: "0px", top: "0px", pointerEvents: "auto" });
     (el.closest(".wz-jasny, .wz-ciemny") || document.body).appendChild(dymek);
     el.setAttribute("aria-describedby", "wz-dymek");
-    const r = el.getBoundingClientRect(), d = dymek.getBoundingClientRect(), m = 8;
+    const r = el.getBoundingClientRect(), d = dymek.getBoundingClientRect(), m = 8 * zs();
     let y = r.bottom + m; if (y + d.height > innerHeight - m) y = r.top - m - d.height;
     const x = Math.max(m, Math.min(innerWidth - m - d.width, r.left + r.width / 2 - d.width / 2));
-    dymek.style.left = Math.round(x) + "px"; dymek.style.top = Math.round(y) + "px";
+    dymek.style.left = Math.round(x / zs()) + "px"; dymek.style.top = Math.round(y / zs()) + "px";
     dymek.addEventListener("pointerenter", () => clearTimeout(chowanie));
     dymek.addEventListener("pointerleave", () => { chowanie = setTimeout(schowaj, 150); });
   };
@@ -54,9 +57,9 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
   J.menu = (m, x, y, wroc) => {
     zamknijMenu();
     Object.assign(m.style, { position: "fixed", zIndex: "1000", left: "0px", top: "0px" }); m.hidden = false;
-    const d = m.getBoundingClientRect(), g = 8;
-    m.style.left = Math.round(Math.max(g, Math.min(innerWidth - g - d.width, x))) + "px";
-    m.style.top = Math.round(Math.max(g, Math.min(innerHeight - g - d.height, y))) + "px";
+    const d = m.getBoundingClientRect(), g = 8 * zs();
+    m.style.left = Math.round(Math.max(g, Math.min(innerWidth - g - d.width, x)) / zs()) + "px";
+    m.style.top = Math.round(Math.max(g, Math.min(innerHeight - g - d.height, y)) / zs()) + "px";
     otwarte = { m, wroc: wroc || document.activeElement };
     const p = m.querySelector("[role=menuitem]:not([aria-disabled=true])"); if (p) p.focus();
     return zamknijMenu;
@@ -104,12 +107,45 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
     function koniec() { clearTimeout(czekaj); a.classList.remove("wz-przestawiany"); removeEventListener("pointermove", ruch, true); removeEventListener("pointerup", koniec, true); removeEventListener("pointercancel", koniec, true); }
     addEventListener("pointermove", ruch, true); addEventListener("pointerup", koniec, true); addEventListener("pointercancel", koniec, true);
   }, true);
-  addEventListener("wheel", (e) => { const a = e.ctrlKey && e.target.closest ? e.target.closest(".wz-arkusz[data-ruchomy]") : null; if (!a) return; e.preventDefault(); skala(a, +(a.dataset.skala || 1) * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); }, { passive: false, capture: true });
+  // Skala okna (Jacek, 16.12.2026: „A RESIZING CTRL + MOUSE - IN MOST PLACES OTHER TOO”): Ctrl + kółko w każdym miejscu strony oraz
+  // Ctrl + plus, minus i 0 powiększają całą stronę od 75 do 160% (zoom na <html>, więc treść układa się na nowo, a przeglądarka sama
+  // przelicza kursor i położenie rzeczy). Nad arkuszem z data-ruchomy i z fokusem w nim skaluje się sam arkusz. Skala zostaje
+  // zapamiętana w pamięci strony (localStorage, klucz wz-skala:<data-program na <html> albo adres strony>). <html data-skala="nie">
+  // wyłącza skalę strony, gdy program skaluje okno sam (na przykład WebView2 przez ZoomFactor). Z kodu: J.skalaStrony(s).
+  const skalaStr = { s: 1 };
+  const kluczSkali = () => "wz-skala:" + (document.documentElement.getAttribute("data-program") || location.pathname);
+  const wlaczonaSkala = () => document.documentElement.getAttribute("data-skala") !== "nie";
+  J.skalaStrony = (s) => {
+    s = Math.max(0.75, Math.min(1.6, s)); if (Math.abs(s - 1) < 0.02) s = 1;
+    skalaStr.s = s; document.documentElement.style.zoom = s === 1 ? "" : String(Math.round(s * 1000) / 1000);
+    try { if (s === 1) localStorage.removeItem(kluczSkali()); else localStorage.setItem(kluczSkali(), String(s)); } catch (_) { /* pamięć strony wyłączona */ }
+    return s;
+  };
+  try { const z = +localStorage.getItem(kluczSkali()); if (z > 0 && wlaczonaSkala()) J.skalaStrony(z); } catch (_) { /* pamięć strony wyłączona */ }
+  const arkuszZFokusem = () => { const el = document.activeElement; const a = el && el.closest ? el.closest(".wz-arkusz[data-ruchomy]") : null; return a && !a.hidden ? a : null; };
+  const skaluj = (razy, a) => {
+    if (a) skala(a, razy === 0 ? 1 : +(a.dataset.skala || 1) * razy);
+    else if (wlaczonaSkala()) J.skalaStrony(razy === 0 ? 1 : skalaStr.s * razy);
+    else return false;
+    return true;
+  };
+  // Na oknie w fazie przechwytywania i nie pasywnie: inaczej przeglądarka powiększyłaby stronę sama, poza granicami i bez pamięci.
+  addEventListener("wheel", (e) => {
+    if (!e.ctrlKey || !e.deltaY) return;
+    const a = e.target.closest ? e.target.closest(".wz-arkusz[data-ruchomy]") : null;
+    if (skaluj(e.deltaY < 0 ? 1.1 : 1 / 1.1, a)) e.preventDefault();
+  }, { passive: false, capture: true });
+  addEventListener("keydown", (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const k = e.key, razy = k === "+" || k === "=" ? 1.1 : k === "-" || k === "_" ? 1 / 1.1 : k === "0" ? 0 : -1;
+    if (razy < 0) return;
+    if (skaluj(razy, arkuszZFokusem())) e.preventDefault();
+  }, true);
   document.addEventListener("keydown", (e) => { const a = e.key === "Escape" && e.target.closest ? e.target.closest(".wz-arkusz") : null; if (a) a.dispatchEvent(new CustomEvent("wz-zamknij", { bubbles: true })); });
 
   // Okna na żądanie (D-087, D-103, D-120): przycisk z data-otworz="<id>" pokazuje ukryty element (ściągę, notę, arkusz) i daje fokus
   // pierwszej rzeczy w środku. Element z data-zamykany zamyka kółko X z data-zamknij, Escape w środku i, przy nocie, przesunięcie
-  // palcem w bok o ponad 80 px. Po zamknięciu dostaje zdarzenie wz-zamknij, a fokus wraca tam, skąd przyszedł. Ctrl+0 to 100% arkusza.
+  // palcem w bok o ponad 80 px. Po zamknięciu dostaje zdarzenie wz-zamknij, a fokus wraca tam, skąd przyszedł. Ctrl+0 w arkuszu to 100% arkusza (część „Skala okna”).
   function zamknijOkno(el) {
     const wFokusie = el.contains(document.activeElement), w = el._wroc;
     el.hidden = true; el.style.translate = ""; el.style.opacity = ""; el._wroc = null;
@@ -136,11 +172,6 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
     }
     addEventListener("pointermove", ruch, true); addEventListener("pointerup", koniec, true); addEventListener("pointercancel", koniec, true);
   }, true);
-  document.addEventListener("keydown", (e) => {
-    if (!(e.ctrlKey || e.metaKey) || e.key !== "0") return;
-    const a = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".wz-arkusz[data-ruchomy]") : null;
-    if (a) { e.preventDefault(); skala(a, 1); }
-  });
 
   // Cofnij po operacji (D-205): J.cofnij(fn) stawia „Cofnij” na dole na środku ekranu na 6 s; klik cofa. Klawiatura go nie dostaje,
   // bo z klawiatury cofa Ctrl+Z programu. Na komputerze pod napisem stoi skrót.
@@ -254,7 +285,10 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
       for (const k of LUSTRO) m[k] = cs[k];
       const pasek = el.offsetWidth - el.clientWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
       if (pasek > 0) m.paddingRight = parseFloat(cs.paddingRight) + pasek + "px";
-      m.position = "fixed"; m.left = b.left + "px"; m.top = b.top + "px"; m.width = b.width + "px"; m.height = b.height + "px"; m.margin = "0";
+      // Przy skali strony (zoom na <html>) lustro rośnie razem z polem, więc kroje i odstępy z getComputedStyle pasują, a położenie
+      // i rozmiar z getBoundingClientRect (piksele ekranu) dzielimy przez skalę.
+      const zs = document.documentElement.currentCSSZoom || 1;
+      m.position = "fixed"; m.left = b.left / zs + "px"; m.top = b.top / zs + "px"; m.width = b.width / zs + "px"; m.height = b.height / zs + "px"; m.margin = "0";
       m.boxSizing = "border-box"; m.borderStyle = "solid"; m.borderColor = "transparent"; m.visibility = "hidden"; m.overflow = "hidden"; m.pointerEvents = "none";
       if (el.tagName === "INPUT") { m.whiteSpace = "pre"; m.lineHeight = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + "px"; }
       else { m.whiteSpace = "pre-wrap"; if (cs.overflowWrap === "normal" && cs.wordBreak === "normal") m.overflowWrap = "break-word"; }
@@ -284,6 +318,8 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
       if (!s.porcje.length) { aktywneOds.delete(el); continue; }
       if (!warstwaOds) { warstwaOds = document.createElement("div"); warstwaOds.className = "wz-odslon-warstwa"; warstwaOds.setAttribute("aria-hidden", "true"); }
       if (warstwaOds.parentElement !== document.body) document.body.append(warstwaOds);
+      // Warstwa w pikselach ekranu, jak prostokąty znaków: przy skali strony zdejmuje ją z siebie, więc paski stoją na literach.
+      { const zs = document.documentElement.currentCSSZoom || 1; warstwaOds.style.zoom = zs === 1 ? "" : String(1 / zs); }
       const tlo = tloOds(el), b = el.getBoundingClientRect(), cs = getComputedStyle(el);
       const kl = b.left + parseFloat(cs.borderLeftWidth), kg = b.top + parseFloat(cs.borderTopWidth), kp = kl + (el.clientWidth || b.width), kd = kg + (el.clientHeight || b.height);
       for (const z of s.porcje) {

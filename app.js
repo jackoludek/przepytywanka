@@ -38,7 +38,7 @@
   const stanKlucz = (z) => 'pz.stan.' + z;
   const stanZ = (z) => Object.assign({ pytania: {}, rundy: [] }, P.wczytaj(stanKlucz(z), {}));
   let historia = P.wczytaj('pz.historia', []);
-  const zapiszHistorie = () => { if (historia.length > 3000) historia = historia.slice(-3000); P.zapisz('pz.historia', historia); };
+  const zapiszHistorie = () => { if (historia.length > 3000) historia = historia.slice(-3000); P.zapisz('pz.historia', historia); wPostep(); };
 
   // ---------- Zestawy ----------
   const Z = { spis: [], zestawy: {}, biezacy: null, stan: null };
@@ -58,7 +58,7 @@
     ust.zestaw = id;
     zapiszUst();
   }
-  const zapiszStan = () => P.zapisz(stanKlucz(Z.biezacy.id), Z.stan);
+  const zapiszStan = () => { P.zapisz(stanKlucz(Z.biezacy.id), Z.stan); wPostep(); };
   const pytanieO = (id) => Z.biezacy.pytania.find((p) => p.id === id);
 
   /** Wynik całości: średnia gwiazdek pytań, które już padły, i ile pytań ma 6–7 gwiazdek. */
@@ -84,7 +84,8 @@
     return [...slabe, ...nowe, ...reszta(5, 5), ...reszta(6, 7)].slice(0, ROZMIAR_RUNDY).map((q) => q.id);
   }
   let runda = P.wczytaj('pz.runda', null);
-  const zapiszRunde = () => P.zapisz('pz.runda', runda);
+  // pz.runda.z: chwila ostatniej zmiany rundy, żeby przy łączeniu z innym urządzeniem wygrała nowsza (postep.js).
+  const zapiszRunde = () => { P.zapisz('pz.runda', runda); P.zapisz('pz.runda.z', Date.now()); wPostep(); };
   function nowaRunda() {
     runda = { zestaw: Z.biezacy.id, kolejka: kolejkaRundy(), i: 0, start: Date.now() };
     zapiszRunde();
@@ -616,10 +617,70 @@
       if (widok !== 'start') { ekranStart(); return true; }
       return false;
     },
-    wTle() { cichoZofio(); if (window.Mowa) Mowa.wTle(); },
-    naWierzchu() { if (window.Mowa && Mowa.dostepna() && !Mowa.slucha) Mowa.przygotuj(); if (window.Lacznik) Lacznik.wyslijZuzycie(); },
+    wTle() { cichoZofio(); if (window.Mowa) Mowa.wTle(); synchronizuj(); },
+    naWierzchu() { if (window.Mowa && Mowa.dostepna() && !Mowa.slucha) Mowa.przygotuj(); if (window.Lacznik) Lacznik.wyslijZuzycie(); synchronizuj(); },
   };
-  window.Przepytywanka = { Q, Z, G, ust, get runda() { return runda; }, get historia() { return historia; }, kolejkaRundy, ekranStart, ekranPytanie, ocen };
+  // ---------- Wspólny postęp Mai: telefon, strona i laptop (postep.js, serwer /api/postep) ----------
+  // Każda zmiana (odpowiedź, ocena, runda) zapisuje się najpierw tutaj, a po 4 s idzie na serwer. Bez serwera (laptop śpi, brak sieci)
+  // zostaje na urządzeniu i idzie przy następnej próbie: co minutę, przy starcie, po powrocie aplikacji albo karty. Łączenie jest sumą,
+  // więc nic nie ginie, także gdy dwa urządzenia ćwiczyły w tym samym czasie. Próby (#proba, ?proba, strona z 127.0.0.1) nie synchronizują.
+  var PS = { trwa: null, znowu: false, zegar: 0, blad: false, ostatnio: 0 };
+  function bezPostepu() {
+    if (/proba/.test(location.hash + location.search)) return true;
+    if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !P.wczytaj('pz.postep.proba', false)) return true;
+    return !!P.wczytaj('pz.postep.wylaczony', false);
+  }
+  function wPostep() { clearTimeout(PS.zegar); PS.zegar = setTimeout(synchronizuj, 4000); }
+  function zbierz() {
+    const stan = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('pz.stan.')) stan[k.slice(8)] = P.wczytaj(k, {}); }
+    return { historia: P.wczytaj('pz.historia', []), stan, runda: { r: P.wczytaj('pz.runda', null), z: P.wczytaj('pz.runda.z', 0) } };
+  }
+  /** Wynik łączenia na tym urządzeniu: pamięć strony i zapis. Obiekty w pamięci zostają te same (bieżąca odpowiedź dostaje jeszcze ocenę). */
+  function przyjmij(m, lok) {
+    if (Postep.rowne(m, lok)) return false;
+    P.zapisz('pz.historia', m.historia);
+    for (const z of Object.keys(m.stan)) P.zapisz(stanKlucz(z), m.stan[z]);
+    const mam = new Map(historia.map((w) => [Postep.klucz(w), w]));
+    for (const w of m.historia) { const s = mam.get(Postep.klucz(w)); if (s) Object.assign(s, w); else historia.push(w); }
+    historia.sort((a, b) => a.t - b.t);
+    if (historia.length > Postep.MAKS_HISTORII) historia.splice(0, historia.length - Postep.MAKS_HISTORII);
+    const ms = Z.biezacy && m.stan[Z.biezacy.id];
+    if (ms) {
+      for (const id of Object.keys(ms.pytania)) { if (Z.stan.pytania[id]) Object.assign(Z.stan.pytania[id], ms.pytania[id]); else Z.stan.pytania[id] = ms.pytania[id]; }
+      Z.stan.rundy.splice(0, Z.stan.rundy.length, ...ms.rundy);
+    }
+    // Rundę z innego urządzenia bierzemy tylko poza fiszką: w trakcie pytania zostaje ta, która trwa.
+    if (!Postep.rowne(m.runda, lok.runda) && widok !== 'pytanie') { runda = m.runda.r; P.zapisz('pz.runda', runda); P.zapisz('pz.runda.z', m.runda.z); }
+    if (widok === 'start') ekranStart();
+    return true;
+  }
+  function synchronizuj() {
+    if (!window.Postep || !window.Lacznik || !Lacznik.postep || bezPostepu()) return Promise.resolve();
+    if (PS.trwa) { PS.znowu = true; return PS.trwa; }
+    PS.trwa = (async () => {
+      try {
+        for (let i = 0; i < 4; i++) {
+          const g = await Lacznik.postep('');
+          if (g.kod !== 200) { PS.blad = true; return; }
+          const zd = JSON.parse(g.tresc), lok = zbierz();
+          const m = Postep.zlacz(lok, zd.dane || {});
+          przyjmij(m, lok);
+          if (zd.dane && Postep.rowne(m, Postep.zlacz(zd.dane, {}))) { PS.blad = false; PS.ostatnio = Date.now(); return; }
+          const p = await Lacznik.postep(JSON.stringify({ wersja: zd.wersja, dane: m }));
+          if (p.kod === 200) { PS.blad = false; PS.ostatnio = Date.now(); return; }
+          if (p.kod !== 409) { PS.blad = true; return; }
+        }
+      } catch (e) { PS.blad = true; } finally {
+        PS.trwa = null;
+        if (PS.znowu) { PS.znowu = false; setTimeout(synchronizuj, 500); }
+      }
+    })();
+    return PS.trwa;
+  }
+  setInterval(() => { if (PS.blad || Date.now() - PS.ostatnio > 300000) synchronizuj(); }, 60000);
+  document.addEventListener('visibilitychange', () => synchronizuj());
+  window.Przepytywanka = { Q, Z, G, ust, synchronizuj, get postep() { return PS; }, get runda() { return runda; }, get historia() { return historia; }, kolejkaRundy, ekranStart, ekranPytanie, ocen };
 
   // ---------- Sceny próbne (zrzuty bez telefonu): index.html#proba=<scena> w przeglądarce ----------
   // Dane próbne lądują w pamięci tej strony w przeglądarce bez okna, nie w telefonie (tam strona nie ma adresu z #proba).
@@ -647,6 +708,6 @@
 
   Promise.all([wczytajZestawy(), glosGotowy]).then(() => {
     const m = /^#proba=([\w-]+)/.exec(location.hash);
-    if (m && !window.PrzepytywankaAndroid) proba(m[1]); else ekranStart();
+    if (m && !window.PrzepytywankaAndroid) proba(m[1]); else { ekranStart(); synchronizuj(); }
   });
 })();
