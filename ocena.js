@@ -67,24 +67,35 @@
   // (https://jackoludek.github.io/nauka/#r=<hasło>) podaje je dalej w linku, a inne strony Mai trzymają je w „hista.rodzina”.
   // Odszyfrowuje rodzina.bin (format HS1 jak w historii Mai: AES-256-GCM, klucz z PBKDF2, SHA-256, 200 000 rund), w którym leży
   // hasło Przepytywanki dla Mai, więc link ze strony Nauka działa bez osobnego linku #k=. Hasło zostaje w adresie, jak #k=.
-  L.gotowe = (async () => {
-    if (most() || WWW.token || !window.crypto || !crypto.subtle) return;
+  // W paczce są też okrzyki Jacka (mp3): L.klipy[nazwa] to adres blob: dla elementu Audio Zofii. Paczkę odszyfrowuje się zawsze, gdy jest
+  // hasło rodziny, ale zapytania czekają na nią tylko wtedy, gdy nie ma jeszcze hasła serwera.
+  L.klipy = {};
+  const paczka = (async () => {
+    if (most() || !window.crypto || !crypto.subtle) return null;
     let h = '';
     try {
       const r = new URLSearchParams(location.hash.replace(/^#/, '')).get('r');
       if (r && /^[A-Za-z0-9_-]{16,64}$/.test(r)) localStorage.setItem('hista.rodzina', r);
       h = localStorage.getItem('hista.rodzina') || '';
-    } catch { return; }
-    if (!h) return;
+    } catch { return null; }
+    if (!h) return null;
     try {
       const b = new Uint8Array(await (await fetch('rodzina.bin', { cache: 'no-cache' })).arrayBuffer());
       if (String.fromCharCode(b[0], b[1], b[2]) !== 'HS1') return;
       const baza = await crypto.subtle.importKey('raw', new TextEncoder().encode(h), 'PBKDF2', false, ['deriveKey']);
       const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b.slice(3, 19), iterations: 200000, hash: 'SHA-256' }, baza, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-      const j = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(19, 31) }, k, b.slice(31))));
-      if (typeof j.token === 'string' && /^[0-9a-f]{20,128}$/.test(j.token)) { WWW.token = j.token; localStorage.setItem('pz.token', j.token); }
-    } catch { /* złe hasło albo brak pliku: strona działa jak bez linku */ }
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(19, 31) }, k, b.slice(31))));
+    } catch { return null; /* złe hasło albo brak pliku: strona działa jak bez linku */ }
   })();
+  paczka.then((j) => {
+    if (!j || !j.klipy) return;
+    for (const n of Object.keys(j.klipy)) {
+      try { const s = atob(j.klipy[n]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); L.klipy[n] = URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' })); } catch { }
+    }
+  });
+  L.gotowe = WWW.token ? Promise.resolve() : paczka.then((j) => {
+    if (j && typeof j.token === 'string' && /^[0-9a-f]{20,128}$/.test(j.token)) { WWW.token = j.token; try { localStorage.setItem('pz.token', j.token); } catch { } }
+  });
   const trybWww = () => !most() && !!WWW.token;
   // Strona w sieci bez hasła (ktoś otworzył goły adres): mowy i oceny AI nie ma, zostaje ocena ze słów kluczowych.
   const bezDostepu = () => !most() && !WWW.token && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname);

@@ -146,16 +146,16 @@
       return;
     }
     const a = audio();
-    a.src = 'glos/' + plik;
+    a.src = /^(blob|data):/.test(plik) ? plik : 'glos/' + plik;
     G.gra = true; pokazGlos();
     const p = a.play();
     if (p && p.catch) p.catch(() => { G.kolejka = []; G.gra = false; G.poKoncu = null; pokazGlos(); });
   }
-  /** Zofia mówi nagrania o podanych kluczach spisu (pomija brakujące), a potem woła poKoncu. */
-  function zofia(klucze, poKoncu) {
+  /** Zofia mówi nagrania o podanych kluczach spisu (pomija brakujące), a potem woła poKoncu. Okrzyk (adres blob:) gra przed nią. */
+  function zofia(klucze, poKoncu, okrzyk) {
     cichoZofio();
-    if (!ust.zofia || !G.spis) return false;
-    const pliki = klucze.map((k) => G.spis[k]).filter(Boolean);
+    const pliki = ust.zofia && G.spis ? klucze.map((k) => G.spis[k]).filter(Boolean) : [];
+    if (okrzyk) pliki.unshift(okrzyk);
     if (!pliki.length) return false;
     if (window.Mowa) Mowa.zgas();
     G.kolejka = pliki;
@@ -184,13 +184,29 @@
       setTimeout(() => { if (tok === Q.sesja && widok === 'pytanie' && Q.faza === 'gotowy') startMowy(); }, 400);
     });
   }
+  // Okrzyki z South Parku (Jacek nagrał je z telefonu; leżą w paczce rodziny, Lacznik.klipy): co 2. albo 3. ocena, nigdy dwie z rzędu,
+  // w puli bez powtórek. 6–7 gwiazdek: Score, Woohoo, Hot Pockets; 1–3: No albo „I'm going home”; 4–5 bez okrzyku. Wyjście w połowie: „going home”.
+  const PULA = { dobrze: ['score', 'woohoo', 'hot-pockets'], zle: ['no', 'wychodze'] }, WK = { dobrze: [], zle: [] };
+  let odKlipu = 1, ostatniKlip = '';
+  const klipy = () => (window.Lacznik && Lacznik.klipy) || {};
+  function okrzyk(rodzaj) {
+    const jest = PULA[rodzaj].filter((n) => klipy()[n]);
+    if (!jest.length) return '';
+    const tak = odKlipu >= 2 || (odKlipu === 1 && Math.random() < 0.5);
+    odKlipu = tak ? 0 : odKlipu + 1;
+    if (!tak) return '';
+    let w = WK[rodzaj].filter((n) => jest.includes(n));
+    if (!w.length) { w = jest.slice().sort(() => Math.random() - 0.5); if (w.length > 1 && w[w.length - 1] === ostatniKlip) w.unshift(w.pop()); }
+    ostatniKlip = w.pop(); WK[rodzaj] = w;
+    return klipy()[ostatniKlip];
+  }
   /** Po pierwszej ocenie odpowiedzi: pochwała według gwiazdek, przy 5 i mniej z dobrą odpowiedzią. */
   function zofiaPoOcenie(A) {
     if (A.mowiono || A.jacek) return;
     A.mowiono = true;
     const g = A.ocena.gwiazdki;
     const k = g >= 7 ? ['p7'] : g === 6 ? ['p6'] : [g === 5 ? 'p5' : g === 4 ? 'p4' : 'p1', `${Z.biezacy.id}/a/${A.id}`];
-    zofia(k);
+    zofia(k, null, g >= 6 ? okrzyk('dobrze') : g <= 3 ? okrzyk('zle') : '');
   }
 
   // ---------- Ekrany ----------
@@ -568,7 +584,11 @@
   const AKCJE = {
     'nowa-runda': () => { nowaRunda(); ekranPytanie(); },
     'dalej-runda': () => ekranPytanie(),
-    start: () => ekranStart(),
+    start: () => {
+      const wPolowie = widok === 'pytanie' && runda && runda.i > 0;
+      ekranStart();
+      if (wPolowie && klipy().wychodze && Math.random() < 0.7) zofia([], null, klipy().wychodze);
+    },
     ustawienia: () => ekranUstawienia(),
     historia: () => ekranHistoria(),
     zestaw: (b) => { wybierzZestaw(b.dataset.id); ekranUstawienia(); },
