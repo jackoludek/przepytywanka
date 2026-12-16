@@ -1,0 +1,100 @@
+/* Przepytywanka: tylko układ i to, czego klocki Wzornika nie mają (gwiazdki, duży mikrofon, wielkie pole odpowiedzi).
+   Barwy i wymiary z tokenów Wzornika (--wz-*). Jasny: białe karty na szarym tle; ciemny: czerń z włoskiem. */
+html { background: var(--wz-tlo-drugie); }
+html.wz-ciemny, html.wz-ciemny body { background: var(--wz-tlo); }
+@media (prefers-color-scheme: dark) { html:not(.wz-jasny), html:not(.wz-jasny) body { background: var(--wz-tlo); } }
+body { margin: 0; min-height: 100vh; background: var(--wz-tlo-drugie); color: var(--wz-tekst); font-family: var(--wz-kroj-ui); font-size: 17px; line-height: 24px; -webkit-text-size-adjust: 100%; }
+.wz-karta { --k-tlo: var(--wz-karta); }
+#ekran { min-height: 100vh; row-gap: 16px; padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
+.ukryte { display: none !important; }
+.drugi { color: var(--wz-tekst-drugi); font-size: 13px; line-height: 18px; }
+h1, h2, p { margin: 0; }
+svg.znak { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Górny rząd: X albo strzałka po lewej, zębatka po prawej, postęp między nimi. */
+.gora, .akcje { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--k-odstep); align-items: center; min-height: 48px; }
+.gora > :first-child { grid-column: 1 / 3; justify-self: center; }
+.gora > :nth-child(2) { grid-column: 3 / 11; }
+.gora > :last-child { grid-column: 11 / 13; justify-self: center; }
+.gora > .srodek { display: grid; gap: 6px; }
+.gora > .srodek .drugi { text-align: center; font-variant-numeric: tabular-nums; }
+.gora h2 { font-size: 20px; line-height: 24px; font-weight: 600; text-align: center; }
+
+/* Start */
+.wynik-zestawu { display: grid; gap: 16px; }
+.wynik-zestawu h1 { font-size: 22px; line-height: 28px; font-weight: 600; }
+.liczby { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.liczba { display: grid; gap: 4px; }
+.liczba b { font-size: 34px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.liczba b small { font-size: 17px; font-weight: 400; color: var(--wz-tekst-drugi); }
+.wykres { display: grid; gap: 8px; }
+.wykres svg { width: 100%; height: 96px; display: block; }
+.wykres .slupek { fill: color-mix(in srgb, var(--wz-akcent) 70%, var(--wz-karta)); }
+.wykres .ostatni { fill: var(--wz-akcent); }
+.wykres .os { stroke: var(--wz-obwodka); stroke-width: 1; }
+.wykres text { fill: var(--wz-tekst-drugi); font-size: 12px; font-family: var(--wz-kroj-ui); }
+.wykres text.nad { fill: var(--wz-tekst); font-weight: 600; }
+.duzy { width: 100%; --p-wys: 56px; min-height: 56px; }
+.duzy .t + .t { font-weight: 400; }
+.pod-przyciskiem { text-align: center; }
+.tematy { display: grid; gap: 12px; }
+.temat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.temat .wz-pasek-postepu { grid-column: 1 / -1; }
+.temat .drugi { font-variant-numeric: tabular-nums; }
+
+/* Fiszka */
+.fiszka { display: grid; gap: 12px; }
+.fiszka .pytanie { font-size: 22px; line-height: 28px; font-weight: 600; }
+.fiszka .tresc { display: grid; gap: 8px; align-content: start; }
+.fiszka .z-obrazkiem { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 16px; align-items: start; }
+.fiszka img { display: block; width: 112px; height: 112px; object-fit: cover; border-radius: 12px; border: 1px solid var(--wz-obwodka); }
+.sciaga { --k-tlo: var(--wz-tlo-drugie); display: grid; gap: 4px; }
+html.wz-ciemny .sciaga { --k-tlo: var(--wz-tlo-drugie); }
+.sciaga p { font-size: 17px; line-height: 24px; }
+.odpowiedz { display: grid; gap: 8px; }
+.odpowiedz textarea { box-sizing: border-box; width: 100%; min-height: 84px; max-height: 40vh; margin: 0; padding: 0; border: 0; outline: 0; resize: none; background: transparent;
+  color: var(--wz-tekst); font: 600 22px/28px var(--wz-kroj-ui); overflow-y: auto; }
+.odpowiedz textarea::placeholder { color: var(--wz-tekst-drugi); font-weight: 400; }
+.odpowiedz .stan { min-height: 18px; }
+.odpowiedz .stan.blad { color: var(--wz-blad); }
+
+/* Dół fiszki: Pomiń, mikrofon, Oceń w jednym rzędzie trzech równych miejsc. */
+.akcje > :first-child { grid-column: 1 / 5; }
+.akcje > :nth-child(2) { grid-column: 5 / 9; }
+.akcje > .mikrofon { justify-self: center; }
+.akcje > :last-child { grid-column: 9 / 13; }
+.mikrofon { --p-wys: 72px; }
+.mikrofon > svg { width: 28px; height: 28px; }
+.mikrofon[aria-pressed="true"] { --p-tlo: var(--wz-stan-pracuje); --p-napis: var(--wz-na-stanie-pracuje); box-shadow: var(--wz-szklo-brzeg), var(--p-cien); font-weight: 600; }
+.znak-pelny { fill: currentColor; stroke: none; }
+
+#dol { display: grid; gap: 16px; }
+
+/* Wynik: siedem gwiazdek (każda to przycisk), liczba, skąd ocena i jedno zdanie. */
+.ocena { display: grid; gap: 12px; }
+.gwiazdki { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 4px; justify-items: center; }
+.gwiazdki .wz-kolko { --p-wys: 48px; }
+.gwiazdki .wz-kolko > svg { width: 24px; height: 24px; }
+.gwiazdka { fill: none; stroke: var(--wz-tekst-drugi); stroke-width: 1.6; stroke-linejoin: round; }
+.pelna .gwiazdka { fill: var(--wz-paleta-pomaranczowy); stroke: var(--wz-paleta-pomaranczowy-gleboki, #c93400); }
+.ocena .wiersz { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ocena .wiersz b { font-size: 22px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ocena .uwaga { font-size: 17px; line-height: 24px; }
+.gwiazdki.czeka { opacity: .45; }
+
+/* Koniec rundy i lista odpowiedzi */
+.lista-wynikow { display: grid; gap: 12px; }
+.wiersz-wyniku { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+.wiersz-wyniku .gw { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.wiersz-wyniku .tekst { grid-column: 1 / -1; }
+.ustawienia { display: grid; gap: 16px; }
+.ustawienia .wz-lista { gap: 12px; }
+.zrodla { display: grid; gap: 4px; }
+/* Karty ustawień, które da się przestawić (zasada 10) */
+.grupy { display: grid; gap: 16px; }
+
+/* Ściąga „i”: kółko przygaszone, tekst 15 px (reguła ikonka-i) */
+.gora .info { --p-napis: var(--wz-tekst-drugi); }
+#sciaga { width: min(560px, calc(100vw - 2 * var(--k-m, 12px))); }
+#sciaga .wz-sciaga li { font-size: 15px; }
+#sciaga .wz-sciaga kbd { font-size: 13px; }
