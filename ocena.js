@@ -63,6 +63,28 @@
     L.kto = localStorage.getItem('pz.kto') || '';
     WWW.api = (localStorage.getItem('pz.api') || SERWER_WWW).replace(/\/$/, '');
   } catch { /* pamięć wyłączona: bez serwera */ }
+  // Hasło rodziny (Jacek, 16.12.2026: „wszystkie te linki się gubią … centralne miejsce … z każdego urządzenia”): strona Nauka
+  // (https://jackoludek.github.io/nauka/#r=<hasło>) podaje je dalej w linku, a inne strony Mai trzymają je w „hista.rodzina”.
+  // Odszyfrowuje rodzina.bin (format HS1 jak w historii Mai: AES-256-GCM, klucz z PBKDF2, SHA-256, 200 000 rund), w którym leży
+  // hasło Przepytywanki dla Mai, więc link ze strony Nauka działa bez osobnego linku #k=. Hasło zostaje w adresie, jak #k=.
+  L.gotowe = (async () => {
+    if (most() || WWW.token || !window.crypto || !crypto.subtle) return;
+    let h = '';
+    try {
+      const r = new URLSearchParams(location.hash.replace(/^#/, '')).get('r');
+      if (r && /^[A-Za-z0-9_-]{16,64}$/.test(r)) localStorage.setItem('hista.rodzina', r);
+      h = localStorage.getItem('hista.rodzina') || '';
+    } catch { return; }
+    if (!h) return;
+    try {
+      const b = new Uint8Array(await (await fetch('rodzina.bin', { cache: 'no-cache' })).arrayBuffer());
+      if (String.fromCharCode(b[0], b[1], b[2]) !== 'HS1') return;
+      const baza = await crypto.subtle.importKey('raw', new TextEncoder().encode(h), 'PBKDF2', false, ['deriveKey']);
+      const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b.slice(3, 19), iterations: 200000, hash: 'SHA-256' }, baza, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const j = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(19, 31) }, k, b.slice(31))));
+      if (typeof j.token === 'string' && /^[0-9a-f]{20,128}$/.test(j.token)) { WWW.token = j.token; localStorage.setItem('pz.token', j.token); }
+    } catch { /* złe hasło albo brak pliku: strona działa jak bez linku */ }
+  })();
   const trybWww = () => !most() && !!WWW.token;
   // Strona w sieci bez hasła (ktoś otworzył goły adres): mowy i oceny AI nie ma, zostaje ocena ze słów kluczowych.
   const bezDostepu = () => !most() && !WWW.token && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -109,6 +131,7 @@
 
   /** Najpierw laptop (gdy nie padł w ostatniej minucie), potem telefon. Na drugi idzie tylko błąd sieci albo 5xx. */
   async function zapytaj(sciezka, cialo, czasMs) {
+    await L.gotowe;
     if (bezDostepu()) return { kod: 0, tresc: 'bez hasła', cel: '' };
     const laptopSpi = Date.now() - L.laptopPadlO < 60000;
     const kolej = trybWww() ? ['serwer'] : laptopSpi ? ['telefon', 'laptop'] : ['laptop', 'telefon'];
@@ -124,6 +147,7 @@
 
   /** Czy laptop odpowiada (do wyboru drogi, zanim padnie pierwsze pytanie). Odpowiedź 200 albo 401 znaczy, że Łącznik żyje. */
   L.sprawdzLaptop = async function () {
+    await L.gotowe;
     if (bezDostepu()) return false;
     if (trybWww()) {
       const s = await raz('serwer', '/zyje', '', 0, 6000);
