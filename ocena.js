@@ -124,6 +124,7 @@
 
   /** Czy laptop odpowiada (do wyboru drogi, zanim padnie pierwsze pytanie). Odpowiedź 200 albo 401 znaczy, że Łącznik żyje. */
   L.sprawdzLaptop = async function () {
+    if (bezDostepu()) return false;
     if (trybWww()) {
       const s = await raz('serwer', '/zyje', '', 0, 6000);
       L.serwerOdpowiada = s.kod === 200;
