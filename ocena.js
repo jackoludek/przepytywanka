@@ -87,7 +87,11 @@
       return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(19, 31) }, k, b.slice(31))));
     } catch { return null; /* złe hasło albo brak pliku: strona działa jak bez linku */ }
   })();
+  // Klucz Google (zapas mowy po 402 od Soniox): w aplikacji z mostu, w przeglądarce z paczki rodziny.
+  L.gemini = '';
+  try { if (most() && most().kluczGoogle) L.gemini = String(most().kluczGoogle() || ''); } catch { }
   paczka.then((j) => {
+    if (j && typeof j.gemini === 'string' && /^[A-Za-z0-9._~-]{20,400}$/.test(j.gemini)) L.gemini = j.gemini;
     if (!j || !j.klipy) return;
     for (const n of Object.keys(j.klipy)) {
       try { const s = atob(j.klipy[n]), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); L.klipy[n] = URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' })); } catch { }

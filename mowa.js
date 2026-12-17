@@ -175,20 +175,46 @@
     else { M.kolejka.push(d.pcm); if (M.kolejka.length > 600) M.kolejka.shift(); }
   }
 
+  // Wybór silnika jak na stronach Mai (Gegra, Matma): jawny historia-mai/mowa.json od Łącznika z AI ({ wspolny, urzadzenia, niedostepne }), zapamiętany.
+  // Google od razu, gdy tak stoi wybór albo Soniox jest niedostępny; inaczej Soniox, a po jego 402 moduł mowa-silnik.js przechodzi na Google po cichu.
+  const MOWA_JSON = 'https://jackoludek.github.io/historia-mai/mowa.json';
+  let mowaCzytana = 0;
+  function czytajWybor() {
+    if (Date.now() - mowaCzytana < 60000) return;
+    mowaCzytana = Date.now();
+    fetch(MOWA_JSON + '?v=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && typeof j === 'object') localStorage.setItem('hista.mowa', JSON.stringify(j)); }).catch(() => {});
+  }
+  function naGoogle() {
+    let j = {};
+    try { j = JSON.parse(localStorage.getItem('hista.mowa') || '{}') || {}; } catch { j = {}; }
+    const nie = j.niedostepne || {};
+    let u = ''; try { u = localStorage.getItem('hista.urzadzenie') || ''; } catch { }
+    const w = u && j.urzadzenia && j.urzadzenia[u];
+    const s = (w && typeof w === 'object' ? w.silnik : w) || j.wspolny || 'soniox';
+    return !!nie.soniox || (s === 'google' && !nie.google) || (window.MowaSilnik && MowaSilnik.sonioxStoi());
+  }
+  czytajWybor();
   async function polacz(nr, kluczO) {
-    const k = await (kluczO || wezKlucz());
+    czytajWybor();
+    const g = (window.Lacznik && Lacznik.gemini) || '';
+    // Z kluczem Google i wyborem Google nie czekamy na klucz Soniox: od razu Google.
+    const k = g && window.MowaSilnik && naGoogle() ? { klucz: '', adres: '', model: 'stt-rt-v5', google: true, skad: 'google' } : await (kluczO || wezKlucz());
     if (nr !== M.nr || !M.slucha) return;
     if (M.pomiar && M.pomiar.klucz == null) { M.pomiar.klucz = Date.now() - M.pomiar.start; M.pomiar.skad = k.skad || ''; }
+    if (k.blad && g && window.MowaSilnik) { k.blad = ''; k.google = true; k.klucz = ''; k.model = 'stt-rt-v5'; }
     if (k.blad) {
       if (++M.proby <= 2) { info('Łączę się jeszcze raz…'); setTimeout(() => polacz(nr), 1500); return; }
       return koniecZBledem(k.blad);
     }
     const wProtokole = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(k.klucz);
     let ws;
-    try { ws = wProtokole ? new WebSocket(k.adres, ['soniox-api-key', k.klucz]) : new WebSocket(k.adres); } catch { return ponow(nr); }
+    try {
+      if (window.MowaSilnik && g) ws = MowaSilnik.otworz({ adres: k.adres || undefined, protokoly: wProtokole && k.klucz ? ['soniox-api-key', k.klucz] : null, google: g, bezSoniox: !!k.google });
+      else ws = wProtokole ? new WebSocket(k.adres, ['soniox-api-key', k.klucz]) : new WebSocket(k.adres);
+    } catch { return ponow(nr); }
     ws.binaryType = 'arraybuffer';
     M.ws = ws;
-    M.wsGlowny = !!k.glowny;
+    M.wsGlowny = !!k.glowny && !k.google;
     let otwarte = false;
     ws.onopen = () => {
       if (nr !== M.nr || M.ws !== ws) { ws.close(); return; }

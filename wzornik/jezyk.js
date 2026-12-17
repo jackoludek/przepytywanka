@@ -1,5 +1,5 @@
 // Język wyglądu Jacka 0.1.0: barwy ról obu motywów i światło za kursorem. Wygenerowane przez jezyk/generuj.mjs.
-window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#ffffff","tlo-drugie":"#f5f5f7","karta":"#ffffff","tekst":"#1d1d1f","tekst-drugi":"#636366","obwodka":"rgb(0 0 0 / 0.12)","obwodka-pola":"#86868b","rama-zwykla":"#d1d1d6","rama-blad":"#d70015","rama-uwaga":"#d46b00","rama-dobrze":"#248a3d","antyrama":"#ffffff","akcent":"#0071e3","na-akcencie":"#ffffff","fokus":"#0071e3","link":"#0066cc","blad":"#d70015","przycisk-szary":"#e8e8ed","stan-jest":"#e5e5ea","stan-pracuje":"#34c759","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#0071e3","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#7138cc","na-stanie-jest":"#1d1d1f","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#ffffff","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#ffffff","skala-zly":"rgb(255 56 60 / 0.42)","skala-slaby":"rgb(255 141 40 / 0.42)","skala-sredni":"rgb(255 204 0 / 0.42)","skala-dobry":"rgb(52 199 89 / 0.42)","skala-napis":"#1d1d1f","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.95)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.45)"},"ciemny":{"tlo":"#000000","tlo-drugie":"#1c1c1e","karta":"#000000","tekst":"#ffffff","tekst-drugi":"#c7c7cc","obwodka":"rgb(255 255 255 / 0.16)","obwodka-pola":"#7c7c80","rama-zwykla":"#48484a","rama-blad":"#ff453a","rama-uwaga":"#ff9f0a","rama-dobrze":"#30d158","antyrama":"#2c2c2e","akcent":"#409cff","na-akcencie":"#000000","fokus":"#409cff","link":"#2997ff","blad":"#ff6961","przycisk-szary":"#2c2c2e","stan-jest":"#1c1c1e","stan-pracuje":"#30d158","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#409cff","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#9e61ff","na-stanie-jest":"#ffffff","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#000000","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#000000","skala-zly":"rgb(255 66 69 / 0.42)","skala-slaby":"rgb(255 146 48 / 0.42)","skala-sredni":"rgb(255 214 0 / 0.42)","skala-dobry":"rgb(48 209 88 / 0.42)","skala-napis":"#ffffff","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.4)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.26)"}};
+window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#ffffff","tlo-drugie":"#f5f5f7","karta":"#ffffff","tekst":"#1d1d1f","tekst-drugi":"#636366","obwodka":"rgb(0 0 0 / 0.12)","obwodka-pola":"#86868b","rama-zwykla":"#d1d1d6","rama-blad":"#d70015","rama-uwaga":"#d46b00","rama-dobrze":"#248a3d","antyrama":"#ffffff","akcent":"#0071e3","na-akcencie":"#ffffff","fokus":"#0071e3","link":"#0066cc","blad":"#d70015","przycisk-szary":"#e8e8ed","stan-jest":"#e5e5ea","stan-pracuje":"#34c759","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#0071e3","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#7138cc","na-stanie-jest":"#1d1d1f","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#ffffff","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#ffffff","skala-zly":"rgb(255 56 60 / 0.42)","skala-slaby":"rgb(255 141 40 / 0.42)","skala-sredni":"rgb(255 204 0 / 0.42)","skala-dobry":"rgb(52 199 89 / 0.42)","skala-napis":"#1d1d1f","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.95)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.45)"},"ciemny":{"tlo":"#000000","tlo-drugie":"#1c1c1e","karta":"#000000","tekst":"#ffffff","tekst-drugi":"#c7c7cc","obwodka":"rgb(255 255 255 / 0.16)","obwodka-pola":"#7c7c80","rama-zwykla":"#48484a","rama-blad":"#ff453a","rama-uwaga":"#ff9f0a","rama-dobrze":"#30d158","antyrama":"#2c2c2e","akcent":"#409cff","na-akcencie":"#000000","fokus":"#409cff","link":"#2997ff","blad":"#ff6961","przycisk-szary":"#2c2c2e","stan-jest":"#1c1c1e","stan-pracuje":"#30d158","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#409cff","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#9e61ff","na-stanie-jest":"#ffffff","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#000000","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#000000","skala-zly":"rgb(255 66 69 / 0.42)","skala-slaby":"rgb(255 146 48 / 0.42)","skala-sredni":"rgb(255 214 0 / 0.42)","skala-dobry":"rgb(48 209 88 / 0.42)","skala-napis":"#ffffff","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.4)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.26)"}};
 // Światło za kursorem na przyciskach wariantu 4: ustawia --mx i --my, resztę robi jezyk.css.
 (() => {
   const ustaw = (e) => {
@@ -21,7 +21,8 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
   const wPolu = (el) => Boolean(el && el.closest && el.closest("input, textarea, select, [contenteditable=true]"));
   // Skala strony (zoom na <html>, część „Skala okna” niżej): getBoundingClientRect, clientX i innerWidth są w pikselach ekranu,
   // a left i top rzeczy z position: fixed w pikselach strony, więc przed ustawieniem dzielimy je przez skalę.
-  const zs = () => document.documentElement.currentCSSZoom || 1;
+  // Zapas dla WebKit bez currentCSSZoom: skala z samego stylu <html>, który ustawia J.skalaStrony.
+  const zs = () => document.documentElement.currentCSSZoom || parseFloat(document.documentElement.style.zoom) || 1;
 
   // Dymek (D-075, D-077): rzecz z data-dymek pokazuje go po 250 ms pod kursorem, a z klawiatury od razu przy fokusie. Stoi na środku
   // pod rzeczą, a bez miejsca na środku nad nią. Kursor może na niego wjechać, Escape go chowa (WCAG 1.4.13), czytnik ekranu dostaje tekst.
@@ -98,8 +99,9 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
     const czekaj = jedzie ? 0 : setTimeout(() => { jedzie = true; a.classList.add("wz-przestawiany"); }, czas("przytrzymanie", 500));
     function ruch(ev) {
       if (ev.pointerId !== e.pointerId) return;
-      const dx = ev.clientX - x0, dy = ev.clientY - y0;
-      if (!jedzie) { if (Math.hypot(dx, dy) > 10) koniec(); return; }
+      // Ruch kursora jest w pikselach ekranu, a translate w pikselach strony: przy skali strony dzielimy przez nią.
+      const dx = (ev.clientX - x0) / zs(), dy = (ev.clientY - y0) / zs();
+      if (!jedzie) { if (Math.hypot(dx, dy) * zs() > 10) koniec(); return; }
       ev.preventDefault();
       if (uchwyt) skala(a, s0 + (dx + dy) / 600);
       else { a.dataset.dx = String(dx0 + dx / s0); a.dataset.dy = String(dy0 + dy / s0); a.style.translate = Math.round(dx0 + dx / s0) + "px " + Math.round(dy0 + dy / s0) + "px"; }
@@ -164,7 +166,7 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
     const n = e.target.closest ? e.target.closest(".wz-nota[data-zamykany]") : null;
     if (!n || e.button !== 0 || e.target.closest(AKTYWNE)) return;
     const x0 = e.clientX; let dx = 0;
-    function ruch(ev) { if (ev.pointerId !== e.pointerId) return; dx = ev.clientX - x0; n.style.translate = Math.round(dx) + "px 0"; n.style.opacity = String(Math.max(0.3, 1 - Math.abs(dx) / 240)); }
+    function ruch(ev) { if (ev.pointerId !== e.pointerId) return; dx = ev.clientX - x0; n.style.translate = Math.round(dx / zs()) + "px 0"; n.style.opacity = String(Math.max(0.3, 1 - Math.abs(dx) / 240)); }
     function koniec(ev) {
       if (ev.pointerId !== e.pointerId) return;
       removeEventListener("pointermove", ruch, true); removeEventListener("pointerup", koniec, true); removeEventListener("pointercancel", koniec, true);
@@ -233,7 +235,7 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
       ev.preventDefault();
       const cel = [...p.children].find((x) => { if (x === c) return false; const r = x.getBoundingClientRect(); return ev.clientY < r.top || (ev.clientY <= r.bottom && ev.clientX < r.left + r.width / 2); });
       if (cel !== c.nextElementSibling) plynnie(p, () => { if (cel) p.insertBefore(c, cel); else p.appendChild(c); }, c);
-      c.style.translate = Math.round(ox + ev.clientX - x0 - c.offsetLeft) + "px " + Math.round(oy + ev.clientY - y0 - c.offsetTop) + "px";
+      c.style.translate = Math.round(ox + (ev.clientX - x0) / zs() - c.offsetLeft) + "px " + Math.round(oy + (ev.clientY - y0) / zs() - c.offsetTop) + "px";
     }
     function puszcz(ev) { if (ev.pointerId === e.pointerId) koniec(); }
     function koniec() {
@@ -287,7 +289,7 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
       if (pasek > 0) m.paddingRight = parseFloat(cs.paddingRight) + pasek + "px";
       // Przy skali strony (zoom na <html>) lustro rośnie razem z polem, więc kroje i odstępy z getComputedStyle pasują, a położenie
       // i rozmiar z getBoundingClientRect (piksele ekranu) dzielimy przez skalę.
-      const zs = document.documentElement.currentCSSZoom || 1;
+      const zs = document.documentElement.currentCSSZoom || parseFloat(document.documentElement.style.zoom) || 1;
       m.position = "fixed"; m.left = b.left / zs + "px"; m.top = b.top / zs + "px"; m.width = b.width / zs + "px"; m.height = b.height / zs + "px"; m.margin = "0";
       m.boxSizing = "border-box"; m.borderStyle = "solid"; m.borderColor = "transparent"; m.visibility = "hidden"; m.overflow = "hidden"; m.pointerEvents = "none";
       if (el.tagName === "INPUT") { m.whiteSpace = "pre"; m.lineHeight = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + "px"; }
@@ -319,7 +321,7 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-14","jasny":{"tlo":"#fff
       if (!warstwaOds) { warstwaOds = document.createElement("div"); warstwaOds.className = "wz-odslon-warstwa"; warstwaOds.setAttribute("aria-hidden", "true"); }
       if (warstwaOds.parentElement !== document.body) document.body.append(warstwaOds);
       // Warstwa w pikselach ekranu, jak prostokąty znaków: przy skali strony zdejmuje ją z siebie, więc paski stoją na literach.
-      { const zs = document.documentElement.currentCSSZoom || 1; warstwaOds.style.zoom = zs === 1 ? "" : String(1 / zs); }
+      { const zs = document.documentElement.currentCSSZoom || parseFloat(document.documentElement.style.zoom) || 1; warstwaOds.style.zoom = zs === 1 ? "" : String(1 / zs); }
       const tlo = tloOds(el), b = el.getBoundingClientRect(), cs = getComputedStyle(el);
       const kl = b.left + parseFloat(cs.borderLeftWidth), kg = b.top + parseFloat(cs.borderTopWidth), kp = kl + (el.clientWidth || b.width), kd = kg + (el.clientHeight || b.height);
       for (const z of s.porcje) {
