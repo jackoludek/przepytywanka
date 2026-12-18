@@ -1,5 +1,5 @@
-Klocki Wzornika (web) z 16.12.2026, 23:10:13, ze źródła /mnt/dysk-d/iJack/Aplikacje/Wzornik/kod/klocki (narzedzia/wez-klocki.mjs).
+Klocki Wzornika (web) z 18.12.2026, 16:56:17, ze źródła /mnt/dysk-d/iJack/Aplikacje/Wzornik/kod/klocki (narzedzia/wez-klocki.mjs).
 Nie zmieniaj tych plików: budowa bierze je od nowa. Zmianę w klocku zgłoś rozmowie Wzornik.
 
-f60c41ce4813  jezyk.js
-8e65102d6433  jezyk.css
+b8b11650cdee  jezyk.js
+93653ad449d2  jezyk.css

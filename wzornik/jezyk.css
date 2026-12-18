@@ -1,4 +1,4 @@
-/* Język wyglądu Jacka 0.1.0 (stan 2026-12-16): zmienne i klocki dla stron.
+/* Język wyglądu Jacka 0.1.0 (stan 2026-12-18): zmienne i klocki dla stron.
    Wygenerowane z jezyk/tokeny.json przez jezyk/generuj.mjs. Nie zmieniaj ręcznie: zmieniasz tokeny i uruchamiasz generator. */
 
 :root {
@@ -82,6 +82,7 @@
   --wz-czas-rozwijanie: 350ms;
   --wz-czas-powrot: 320ms;
   --wz-czas-przytrzymanie: 500ms;
+  --wz-czas-przytrzymanie-ukryte: 2000ms;
   --wz-czas-dymek: 250ms;
   --wz-czas-cofnij: 6000ms;
   --wz-czas-mruganie-najkrocej: 1000ms;
@@ -152,6 +153,7 @@
   --wz-szklo-poswiata-wcisniecia: rgb(255 255 255 / 0.45);
   --wz-szklo-brzeg: inset 1px 1px 0px 0px rgb(255 255 255 / 0.95), inset -1px -1px 0px 0px rgb(0 0 0 / 0.07), 0px 0px 0px 1px rgb(0 0 0 / 0.12);
   --wz-szklo-cien: 1px 1px 2px 0px rgb(0 0 0 / 0.12), 3px 3px 8px 0px rgb(0 0 0 / 0.1), 6px 6px 18px 0px rgb(0 0 0 / 0.06);
+  --wz-szklo-cien-dotyk: 1.5px 1.5px 3px 0px rgb(0 0 0 / 0.12), 4px 4px 11px 0px rgb(0 0 0 / 0.1), 8px 8px 25px 0px rgb(0 0 0 / 0.06);
   --wz-szklo-cien-napisu: 1px 1px 2px 0px rgb(0 0 0 / 0.9);
   --wz-szklo-sila-cienia-pelnego: 42%;
 }
@@ -204,6 +206,7 @@
     --wz-szklo-poswiata-wcisniecia: rgb(255 255 255 / 0.26);
     --wz-szklo-brzeg: inset 1px 1px 0px 0px rgb(255 255 255 / 0.24), inset -1px -1px 0px 0px rgb(0 0 0 / 0.45), 0px 0px 0px 1px rgb(255 255 255 / 0.16);
     --wz-szklo-cien: 0px 0px 0px 0px rgb(0 0 0 / 0);
+    --wz-szklo-cien-dotyk: 0px 0px 0px 0px rgb(0 0 0 / 0);
     --wz-szklo-cien-napisu: 1px 1px 2px 0px rgb(0 0 0 / 0.9);
     --wz-szklo-sila-cienia-pelnego: 0%;
   }
@@ -256,6 +259,7 @@
   --wz-szklo-poswiata-wcisniecia: rgb(255 255 255 / 0.26);
   --wz-szklo-brzeg: inset 1px 1px 0px 0px rgb(255 255 255 / 0.24), inset -1px -1px 0px 0px rgb(0 0 0 / 0.45), 0px 0px 0px 1px rgb(255 255 255 / 0.16);
   --wz-szklo-cien: 0px 0px 0px 0px rgb(0 0 0 / 0);
+  --wz-szklo-cien-dotyk: 0px 0px 0px 0px rgb(0 0 0 / 0);
   --wz-szklo-cien-napisu: 1px 1px 2px 0px rgb(0 0 0 / 0.9);
   --wz-szklo-sila-cienia-pelnego: 0%;
 }
@@ -331,6 +335,12 @@
   --p-napis: var(--wz-na-akcencie);
   --p-blask: var(--wz-szklo-blask-pelny);
   --p-cien: 3px 3px 10px color-mix(in srgb, var(--p-tlo) var(--wz-szklo-sila-cienia-pelnego), transparent);
+}
+/* Dotyk (D-209): piksel strony na telefonie jest o ok. 30% mniejszy niż punkt paska iJack OS na laptopie, więc cień szkła (przyciski, karty,
+   arkusze) bierze warstwy ×1,4, a przycisk główny 4/4/14. W ciemnym oba tokeny są puste, więc dalej bez cienia. */
+@media (pointer: coarse) {
+  :root, .wz-jasny { --wz-szklo-cien: var(--wz-szklo-cien-dotyk); }
+  .wz-pelny { --p-cien: 4px 4px 14px color-mix(in srgb, var(--p-tlo) var(--wz-szklo-sila-cienia-pelnego), transparent); }
 }
 
 /* Sam znak: koło na środku swojego miejsca (D-022). Znak (svg 16 px) stoi na środku widocznego koła. */
@@ -579,6 +589,7 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
    bez znaku zakazu. Zachowanie daje jezyk.js dzieciom pojemnika z data-przestaw. */
 .wz-przestawiany { position: relative; z-index: 10; scale: 1.1; outline: 2px solid var(--wz-akcent); outline-offset: 2px; cursor: move; transition: scale var(--wz-czas-wcisniecie); }
 .wz-przestawianie, .wz-przestawianie * { cursor: move; user-select: none; -webkit-user-select: none; }
+[data-przestaw] > * { -webkit-touch-callout: none; }
 /* Arkusz ruchomy (data-ruchomy): za górny pasek i uchwyt palec ciągnie, a nie przewija. Ukryte menu czeka na JezykWygladu.menu. */
 .wz-arkusz[data-ruchomy] > .gora, .wz-arkusz[data-ruchomy] .wz-uchwyt { touch-action: none; }
 .wz-menu[hidden] { display: none; }

@@ -202,6 +202,8 @@
     if (nr !== M.nr || !M.slucha) return;
     if (M.pomiar && M.pomiar.klucz == null) { M.pomiar.klucz = Date.now() - M.pomiar.start; M.pomiar.skad = k.skad || ''; }
     if (k.blad && g && window.MowaSilnik) { k.blad = ''; k.google = true; k.klucz = ''; k.model = 'stt-rt-v5'; }
+    // Klucz Google od Łącznika (wybór w Mowie i Lektorze) ma pierwszeństwo przed kluczem głównym z aplikacji.
+    const gg = (k.google && k.kluczG) || g;
     if (k.blad) {
       if (++M.proby <= 2) { info('Łączę się jeszcze raz…'); setTimeout(() => polacz(nr), 1500); return; }
       return koniecZBledem(k.blad);
@@ -209,7 +211,7 @@
     const wProtokole = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(k.klucz);
     let ws;
     try {
-      if (window.MowaSilnik && g) ws = MowaSilnik.otworz({ adres: k.adres || undefined, protokoly: wProtokole && k.klucz ? ['soniox-api-key', k.klucz] : null, google: g, bezSoniox: !!k.google });
+      if (window.MowaSilnik && gg) ws = MowaSilnik.otworz({ adres: k.adres || undefined, protokoly: wProtokole && k.klucz ? ['soniox-api-key', k.klucz] : null, google: gg, bezSoniox: !!k.google });
       else ws = wProtokole ? new WebSocket(k.adres, ['soniox-api-key', k.klucz]) : new WebSocket(k.adres);
     } catch { return ponow(nr); }
     ws.binaryType = 'arraybuffer';

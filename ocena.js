@@ -226,9 +226,15 @@
   const KLUCZ_SEKUNDY = 300;
   /** Krótki klucz Soniox na jedno nagranie: { klucz, adres, model, waznyDo } albo { blad }. */
   L.kluczMowy = async function () {
-    const r = await zapytaj('/v1/stt/klucz', JSON.stringify({ sekundy: KLUCZ_SEKUNDY, jednorazowy: true, maxSesjaSekundy: 300, silnik: 'soniox' }), 8000);
+    // Wspólny przełącznik silnika (Mowa i Lektor, 18.12.2026): strona mówi, że zna Soniox i Google (mowa-silnik.js), i podaje urządzenie z linku.
+    let urz = ''; try { urz = localStorage.getItem('hista.urzadzenie') || ''; } catch { }
+    const r = await zapytaj('/v1/stt/klucz', JSON.stringify({ sekundy: KLUCZ_SEKUNDY, jednorazowy: true, maxSesjaSekundy: 300, umiem: ['soniox', 'google'], ...(/^[a-z0-9_-]{1,32}$/.test(urz) ? { urzadzenie: urz } : {}) }), 8000);
     let j = null;
     try { j = JSON.parse(r.tresc); } catch { j = null; }
+    // Google od Łącznika: klucz tymczasowy (auth_tokens/…), z którym mowa-silnik.js łączy się z Gemini Live.
+    if (r.kod === 200 && j && j.silnik === 'google' && typeof j.api_key === 'string') {
+      return { klucz: '', google: true, kluczG: j.api_key, adres: '', model: 'stt-rt-v5', kiedy: Date.now(), waznyDo: Date.now() + (KLUCZ_SEKUNDY - 30) * 1000, cel: r.cel, skad: 'google z Łącznika' };
+    }
     if (r.kod === 200 && j && typeof j.api_key === 'string' && /^wss:\/\//.test(String(j.adres || 'wss://'))) {
       return { klucz: j.api_key, adres: j.adres || 'wss://stt-rt.soniox.com/transcribe-websocket', model: (j.konfiguracja && j.konfiguracja.model) || 'stt-rt-v5', kiedy: Date.now(), waznyDo: Date.now() + (KLUCZ_SEKUNDY - 30) * 1000, cel: r.cel };
     }

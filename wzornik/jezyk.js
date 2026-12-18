@@ -1,5 +1,5 @@
 // Język wyglądu Jacka 0.1.0: barwy ról obu motywów i światło za kursorem. Wygenerowane przez jezyk/generuj.mjs.
-window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#ffffff","tlo-drugie":"#f5f5f7","karta":"#ffffff","tekst":"#1d1d1f","tekst-drugi":"#636366","obwodka":"rgb(0 0 0 / 0.12)","obwodka-pola":"#86868b","rama-zwykla":"#d1d1d6","rama-blad":"#d70015","rama-uwaga":"#d46b00","rama-dobrze":"#248a3d","antyrama":"#ffffff","akcent":"#0071e3","na-akcencie":"#ffffff","fokus":"#0071e3","link":"#0066cc","blad":"#d70015","przycisk-szary":"#e8e8ed","stan-jest":"#e5e5ea","stan-pracuje":"#34c759","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#0071e3","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#7138cc","na-stanie-jest":"#1d1d1f","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#ffffff","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#ffffff","skala-zly":"rgb(255 56 60 / 0.42)","skala-slaby":"rgb(255 141 40 / 0.42)","skala-sredni":"rgb(255 204 0 / 0.42)","skala-dobry":"rgb(52 199 89 / 0.42)","skala-napis":"#1d1d1f","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.95)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.45)"},"ciemny":{"tlo":"#000000","tlo-drugie":"#1c1c1e","karta":"#000000","tekst":"#ffffff","tekst-drugi":"#c7c7cc","obwodka":"rgb(255 255 255 / 0.16)","obwodka-pola":"#7c7c80","rama-zwykla":"#48484a","rama-blad":"#ff453a","rama-uwaga":"#ff9f0a","rama-dobrze":"#30d158","antyrama":"#2c2c2e","akcent":"#409cff","na-akcencie":"#000000","fokus":"#409cff","link":"#2997ff","blad":"#ff6961","przycisk-szary":"#2c2c2e","stan-jest":"#1c1c1e","stan-pracuje":"#30d158","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#409cff","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#9e61ff","na-stanie-jest":"#ffffff","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#000000","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#000000","skala-zly":"rgb(255 66 69 / 0.42)","skala-slaby":"rgb(255 146 48 / 0.42)","skala-sredni":"rgb(255 214 0 / 0.42)","skala-dobry":"rgb(48 209 88 / 0.42)","skala-napis":"#ffffff","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.4)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.26)"}};
+window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-18","jasny":{"tlo":"#ffffff","tlo-drugie":"#f5f5f7","karta":"#ffffff","tekst":"#1d1d1f","tekst-drugi":"#636366","obwodka":"rgb(0 0 0 / 0.12)","obwodka-pola":"#86868b","rama-zwykla":"#d1d1d6","rama-blad":"#d70015","rama-uwaga":"#d46b00","rama-dobrze":"#248a3d","antyrama":"#ffffff","akcent":"#0071e3","na-akcencie":"#ffffff","fokus":"#0071e3","link":"#0066cc","blad":"#d70015","przycisk-szary":"#e8e8ed","stan-jest":"#e5e5ea","stan-pracuje":"#34c759","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#0071e3","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#7138cc","na-stanie-jest":"#1d1d1f","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#ffffff","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#ffffff","skala-zly":"rgb(255 56 60 / 0.42)","skala-slaby":"rgb(255 141 40 / 0.42)","skala-sredni":"rgb(255 204 0 / 0.42)","skala-dobry":"rgb(52 199 89 / 0.42)","skala-napis":"#1d1d1f","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.95)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.45)"},"ciemny":{"tlo":"#000000","tlo-drugie":"#1c1c1e","karta":"#000000","tekst":"#ffffff","tekst-drugi":"#c7c7cc","obwodka":"rgb(255 255 255 / 0.16)","obwodka-pola":"#7c7c80","rama-zwykla":"#48484a","rama-blad":"#ff453a","rama-uwaga":"#ff9f0a","rama-dobrze":"#30d158","antyrama":"#2c2c2e","akcent":"#409cff","na-akcencie":"#000000","fokus":"#409cff","link":"#2997ff","blad":"#ff6961","przycisk-szary":"#2c2c2e","stan-jest":"#1c1c1e","stan-pracuje":"#30d158","stan-czeka":"#ff9f0a","stan-skonczyl":"#d70015","stan-wybrane":"#409cff","stan-szukanie":"#a843db","stan-lider":"#a843db","stan-zaznaczenie":"#9e61ff","na-stanie-jest":"#ffffff","na-stanie-pracuje":"#1d1d1f","na-stanie-czeka":"#1d1d1f","na-stanie-skonczyl":"#ffffff","na-stanie-wybrane":"#000000","na-stanie-szukanie":"#ffffff","na-stanie-lider":"#ffffff","na-stanie-zaznaczenie":"#000000","skala-zly":"rgb(255 66 69 / 0.42)","skala-slaby":"rgb(255 146 48 / 0.42)","skala-sredni":"rgb(255 214 0 / 0.42)","skala-dobry":"rgb(48 209 88 / 0.42)","skala-napis":"#ffffff","szklo-blysk-krawedzi":"rgb(255 255 255 / 0.4)","szklo-poswiata-wcisniecia":"rgb(255 255 255 / 0.26)"}};
 // Światło za kursorem na przyciskach wariantu 4: ustawia --mx i --my, resztę robi jezyk.css.
 (() => {
   const ustaw = (e) => {
@@ -24,12 +24,13 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#fff
   // Zapas dla WebKit bez currentCSSZoom: skala z samego stylu <html>, który ustawia J.skalaStrony.
   const zs = () => document.documentElement.currentCSSZoom || parseFloat(document.documentElement.style.zoom) || 1;
 
-  // Dymek (D-075, D-077): rzecz z data-dymek pokazuje go po 250 ms pod kursorem, a z klawiatury od razu przy fokusie. Stoi na środku
+  // Dymek (D-075, D-077): rzecz z data-dymek pokazuje go po 250 ms pod kursorem, a z klawiatury od razu przy fokusie. Escape chowa dymek spod
+  // kursora i na tym koniec; dymek z fokusu chowa i puszcza Escape dalej, do programu (17.12.2026). Stoi na środku
   // pod rzeczą, a bez miejsca na środku nad nią. Kursor może na niego wjechać, Escape go chowa (WCAG 1.4.13), czytnik ekranu dostaje tekst.
-  let dymek = null, nad = null, zegar = 0, chowanie = 0;
+  let dymek = null, nad = null, zegar = 0, chowanie = 0, zFokusu = false;
   const schowaj = () => { clearTimeout(zegar); clearTimeout(chowanie); if (dymek) dymek.remove(); if (nad) nad.removeAttribute("aria-describedby"); dymek = null; nad = null; };
-  const pokaz = (el) => {
-    schowaj(); nad = el;
+  const pokaz = (el, fokus = false) => {
+    schowaj(); nad = el; zFokusu = fokus;
     dymek = document.createElement("div"); dymek.className = "wz-dymek"; dymek.id = "wz-dymek"; dymek.setAttribute("role", "tooltip");
     dymek.textContent = el.getAttribute("data-dymek");
     Object.assign(dymek.style, { position: "fixed", left: "0px", top: "0px", pointerEvents: "auto" });
@@ -45,9 +46,32 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#fff
   const zDymkiem = (e) => (e.target.closest ? e.target.closest("[data-dymek]") : null);
   document.addEventListener("pointerover", (e) => { const el = zDymkiem(e); if (!el || el === nad || e.pointerType === "touch") return; clearTimeout(zegar); clearTimeout(chowanie); zegar = setTimeout(() => pokaz(el), czas("dymek", 250)); });
   document.addEventListener("pointerout", (e) => { const el = zDymkiem(e); if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return; clearTimeout(zegar); if (nad === el) chowanie = setTimeout(schowaj, 150); });
-  document.addEventListener("focusin", (e) => { const el = zDymkiem(e); if (el && el.matches(":focus-visible")) pokaz(el); });
+  document.addEventListener("focusin", (e) => { const el = zDymkiem(e); if (el && el.matches(":focus-visible")) pokaz(el, true); });
   document.addEventListener("focusout", () => { if (nad) schowaj(); });
   document.addEventListener("pointerdown", (e) => { if (nad && !(dymek && dymek.contains(e.target))) schowaj(); }, true);
+  J.schowajDymek = schowaj;
+  // Palcem (reguła ikonki-z-dymkami, D-210): przytrzymanie 0,5 s pokazuje dymek, a puszczenie po nim nie klika (jak w Androidzie). Rzecz, którą
+  // przestawia się po 0,5 s, dymka palcem nie dostaje, bo to przytrzymanie należy do przestawiania. Przycisk akcji (data-przestaw-ukryte)
+  // dostaje dymek po 0,5 s, a po 2 s dymek znika i przycisk się unosi: dymek nie zabiera przytrzymania 2 s.
+  let poDymku = 0;
+  addEventListener("click", (e) => { if (Date.now() < poDymku) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || e.button !== 0) return;
+    const el = zDymkiem(e); if (!el) return;
+    const c = el.closest("[data-przestaw] > *");
+    if (c && !(c.hasAttribute("data-przestaw-ukryte") || c.parentElement.hasAttribute("data-przestaw-ukryte"))) return;
+    const x0 = e.clientX, y0 = e.clientY;
+    let pokazany = false;
+    const t = setTimeout(() => { pokaz(el); pokazany = true; }, czas("przytrzymanie", 500));
+    const ruch = (ev) => { if (ev.pointerId === e.pointerId && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) koniec(ev); };
+    const koniec = (ev) => {
+      if (ev.pointerId !== e.pointerId) return;
+      clearTimeout(t); removeEventListener("pointermove", ruch, true); removeEventListener("pointerup", koniec, true); removeEventListener("pointercancel", koniec, true);
+      if (!pokazany) return;
+      if (ev.type === "pointerup") { poDymku = Date.now() + 400; clearTimeout(chowanie); chowanie = setTimeout(schowaj, 1500); } else schowaj();
+    };
+    addEventListener("pointermove", ruch, true); addEventListener("pointerup", koniec, true); addEventListener("pointercancel", koniec, true);
+  });
 
   // Menu (D-085, D-086): J.menu(menu, x, y, wroc) stawia ukryte .wz-menu przy miejscu kliku, a gdy brakuje miejsca, przesuwa je tylko
   // o tyle, ile trzeba. Fokus idzie na pierwszą pozycję, strzałki chodzą po pozycjach, Escape, Tab i klik obok zamykają, a fokus wraca.
@@ -67,6 +91,7 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#fff
   };
   // Na oknie w fazie przechwytywania, przed menu programu (app.js) i przed klawiszami ekranu: menu i dymek biorą swój Escape.
   addEventListener("contextmenu", (e) => {
+    if (J.czekaUkryte) return;
     const el = e.target.closest ? e.target.closest("[data-menu]") : null, m = el && document.getElementById(el.getAttribute("data-menu"));
     if (!m) return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -74,7 +99,8 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#fff
     J.menu(m, zKlawiatury ? r.left + 8 : e.clientX, zKlawiatury ? r.bottom + 4 : e.clientY, el);
   }, true);
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && (otwarte || dymek)) { e.preventDefault(); e.stopImmediatePropagation(); if (otwarte) zamknijMenu(); else schowaj(); return; }
+    if (e.key === "Escape" && dymek && !otwarte && zFokusu) schowaj();
+    else if (e.key === "Escape" && (otwarte || dymek)) { e.preventDefault(); e.stopImmediatePropagation(); if (otwarte) zamknijMenu(); else schowaj(); return; }
     const okno = e.key === "Escape" && e.target.closest ? e.target.closest("[data-zamykany]:not([hidden])") : null;
     if (okno) { e.preventDefault(); e.stopImmediatePropagation(); zamknijOkno(okno); return; }
     if (!otwarte) return;
@@ -189,7 +215,8 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#fff
     document.body.appendChild(b); cof = b; return b;
   };
 
-  // Przestawianie (D-090, D-091, D-092): dzieci pojemnika z data-przestaw przestawia się po przytrzymaniu 0,5 s (rosną o 10%, ramka
+  // Przestawianie (D-090, D-091, D-092, D-210): dzieci pojemnika z data-przestaw przestawia się po przytrzymaniu 0,5 s, a przyciski akcji
+  // z data-przestaw-ukryte po 2 s (rosną o 10%, ramka
   // w akcencie), potem rzecz jedzie za kursorem albo palcem; krótsze wciśnięcie to zwykły klik. Z klawiatury Alt+strzałka.
   // Po zmianie pojemnik dostaje zdarzenie wz-przestaw z kolejnością (data-id albo napis), a data-przestaw z nazwą zapisuje ją
   // w pamięci strony; J.przywrocKolejnosc(pojemnik) stawia zapisaną.
@@ -221,13 +248,21 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#fff
   });
   let poPrzestawieniu = 0, trwa = false;
   addEventListener("click", (e) => { if (Date.now() < poPrzestawieniu) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
-  addEventListener("contextmenu", (e) => { if (trwa || Date.now() < poPrzestawieniu) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  addEventListener("contextmenu", (e) => { if (trwa || J.czekaUkryte || Date.now() < poPrzestawieniu) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   document.addEventListener("pointerdown", (e) => {
     const c = e.target.closest ? e.target.closest("[data-przestaw] > *") : null;
     if (!c || e.button !== 0 || wPolu(e.target)) return;
     const p = c.parentElement, x0 = e.clientX, y0 = e.clientY, ox = c.offsetLeft, oy = c.offsetTop, przed = kolejnosc(p).join("\u0001");
+    // Dwa stopnie (D-210): rzecz, którą oczywiście się układa, rusza po 0,5 s, a przycisk akcji z data-przestaw-ukryte (na nim albo na
+    // pojemniku) dopiero po 2 s, bez żadnej podpowiedzi. Po podniesieniu dymek znika, a palec dostaje krótkie drgnięcie.
+    const ukryte = c.hasAttribute("data-przestaw-ukryte") || p.hasAttribute("data-przestaw-ukryte");
+    if (ukryte && e.pointerType !== "mouse") J.czekaUkryte = true;
     let jedzie = false;
-    const start = setTimeout(() => { jedzie = trwa = true; c.classList.add("wz-przestawiany"); p.classList.add("wz-przestawianie"); }, czas("przytrzymanie", 500));
+    const start = setTimeout(() => {
+      jedzie = trwa = true; J.czekaUkryte = false; if (J.schowajDymek) J.schowajDymek();
+      c.classList.add("wz-przestawiany"); p.classList.add("wz-przestawianie");
+      if (e.pointerType !== "mouse" && navigator.vibrate) try { navigator.vibrate(12); } catch (_) { /* bez wibracji */ }
+    }, ukryte ? czas("przytrzymanie-ukryte", 2000) : czas("przytrzymanie", 500));
     function dotyk(ev) { if (jedzie && ev.cancelable) ev.preventDefault(); }
     function ruch(ev) {
       if (ev.pointerId !== e.pointerId) return;
@@ -239,7 +274,7 @@ window.JezykWygladu = {"wersja":"0.1.0","stan":"2026-12-16","jasny":{"tlo":"#fff
     }
     function puszcz(ev) { if (ev.pointerId === e.pointerId) koniec(); }
     function koniec() {
-      clearTimeout(start); removeEventListener("pointermove", ruch, true); removeEventListener("pointerup", puszcz, true); removeEventListener("pointercancel", puszcz, true); removeEventListener("touchmove", dotyk, true);
+      clearTimeout(start); J.czekaUkryte = false; removeEventListener("pointermove", ruch, true); removeEventListener("pointerup", puszcz, true); removeEventListener("pointercancel", puszcz, true); removeEventListener("touchmove", dotyk, true);
       if (!jedzie) return;
       const s0 = srodek(c);
       trwa = false; c.classList.remove("wz-przestawiany"); p.classList.remove("wz-przestawianie"); c.style.translate = ""; poPrzestawieniu = Date.now() + 400;
