@@ -404,7 +404,7 @@
       const slucha = f === 'slucha';
       const pusto = !norm(pole() && pole().value);
       const m = slucha ? 'Zakończ odpowiedź' : 'Słuchaj odpowiedzi Mai';
-      d.innerHTML = `<div class="akcje" data-przestaw="akcje">
+      d.innerHTML = `<div class="akcje" data-przestaw="akcje" data-przestaw-ukryte>
         <button type="button" class="wz-przycisk" data-id="pomin" data-akcja="pomin"${slucha ? ' aria-disabled="true"' : ''}><span class="t">Pomiń</span></button>
         <button type="button" class="wz-przycisk wz-kolko wz-pelny mikrofon" data-id="mikrofon" data-akcja="mikrofon" aria-pressed="${slucha}" aria-label="${m}" data-dymek="${m}">${slucha ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="znak-pelny" d="${ZNAKI.stop}"/></svg>` : znak('mikrofon')}</button>
         <button type="button" class="wz-przycisk" data-id="ocen" data-akcja="ocen"${pusto || slucha ? ' aria-disabled="true"' : ''}><span class="t">Oceń</span></button>
@@ -420,7 +420,7 @@
         <div class="wiersz"><b>${o ? `${gw} z 7` : 'Oceniam…'}</b><span class="drugi">${o ? SKAD[o.zrodlo] || '' : ''}</span></div>
         ${o && o.uwaga ? `<p class="uwaga">${esc(o.uwaga)}</p>` : ''}
       </section>
-      <div class="wz-rzad" data-przestaw="po-ocenie"><button type="button" class="wz-przycisk" data-id="jeszcze" data-akcja="jeszcze"><span class="t">Jeszcze raz</span></button><button type="button" class="wz-przycisk wz-pelny" data-id="dalej" data-akcja="dalej"${o ? '' : ' aria-disabled="true"'}><span class="t">Dalej</span></button></div>`;
+      <div class="wz-rzad" data-przestaw="po-ocenie" data-przestaw-ukryte><button type="button" class="wz-przycisk" data-id="jeszcze" data-akcja="jeszcze"><span class="t">Jeszcze raz</span></button><button type="button" class="wz-przycisk wz-pelny" data-id="dalej" data-akcja="dalej"${o ? '' : ' aria-disabled="true"'}><span class="t">Dalej</span></button></div>`;
     przestawiane(d);
   }
 
