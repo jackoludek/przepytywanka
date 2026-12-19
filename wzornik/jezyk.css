@@ -1,4 +1,4 @@
-/* Język wyglądu Jacka 0.1.0 (stan 2026-12-18): zmienne i klocki dla stron.
+/* Język wyglądu Jacka 0.1.0 (stan 2026-12-19): zmienne i klocki dla stron.
    Wygenerowane z jezyk/tokeny.json przez jezyk/generuj.mjs. Nie zmieniaj ręcznie: zmieniasz tokeny i uruchamiasz generator. */
 
 :root {
@@ -77,12 +77,13 @@
   --wz-cel-mysz: 24px;
   --wz-cel-palec: 48px;
   --wz-cel-odstep-palca: 8px;
+  --wz-cel-prog-przeciagania: 4px;
   --wz-czas-wcisniecie: 80ms;
   --wz-czas-zwykly: 200ms;
   --wz-czas-rozwijanie: 350ms;
   --wz-czas-powrot: 320ms;
-  --wz-czas-przytrzymanie: 500ms;
-  --wz-czas-przytrzymanie-ukryte: 2000ms;
+  --wz-czas-przytrzymanie: 400ms;
+  --wz-czas-przytrzymanie-apple: 500ms;
   --wz-czas-dymek: 250ms;
   --wz-czas-cofnij: 6000ms;
   --wz-czas-mruganie-najkrocej: 1000ms;
@@ -110,6 +111,9 @@
   color-scheme: light;
   --wz-tlo: #ffffff;
   --wz-tlo-drugie: #f5f5f7;
+  --wz-zebra-fiolet: #f7eefc;
+  --wz-zebra-niebieski: #e6f2ff;
+  --wz-zebra-zielen: #ebf9ee;
   --wz-karta: #ffffff;
   --wz-tekst: #1d1d1f;
   --wz-tekst-drugi: #636366;
@@ -163,6 +167,9 @@
     color-scheme: dark;
     --wz-tlo: #000000;
     --wz-tlo-drugie: #1c1c1e;
+    --wz-zebra-fiolet: #150a1b;
+    --wz-zebra-niebieski: #000f1f;
+    --wz-zebra-zielen: #06180b;
     --wz-karta: #000000;
     --wz-tekst: #ffffff;
     --wz-tekst-drugi: #c7c7cc;
@@ -216,6 +223,9 @@
   color-scheme: dark;
   --wz-tlo: #000000;
   --wz-tlo-drugie: #1c1c1e;
+  --wz-zebra-fiolet: #150a1b;
+  --wz-zebra-niebieski: #000f1f;
+  --wz-zebra-zielen: #06180b;
   --wz-karta: #000000;
   --wz-tekst: #ffffff;
   --wz-tekst-drugi: #c7c7cc;
@@ -477,6 +487,20 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
 
 /* Lista: osobne kafelki co 12 px, a nie wiersze wspólnej tabeli (D-166). Podrzędna pozycja wcięta o 16 px na poziom (D-193). */
 .wz-lista { display: grid; gap: var(--wz-odstep-skala-12); align-content: start; }
+/* Zebra (D-211): dzieci .wz-zebra po kolei biała, fiolet, biała, niebieski, biała, zieleń. Wiersz-przycisk zmienia tło szkła, karta tło
+   i pas antyramy (w jasnym pas jest w barwie karty, w ciemnym zostaje jaśniejszy). Od nowa po nagłówku: każda część listy pod swoim
+   nagłówkiem to osobny pojemnik .wz-zebra. Wybrany wiersz zostaje wybranym (pastel akcentu i pierścień wygrywają z zebrą). */
+.wz-zebra > * { --z-tlo: var(--wz-karta); }
+.wz-zebra > :nth-child(6n+2) { --z-tlo: var(--wz-zebra-fiolet); }
+.wz-zebra > :nth-child(6n+4) { --z-tlo: var(--wz-zebra-niebieski); }
+.wz-zebra > :nth-child(6n) { --z-tlo: var(--wz-zebra-zielen); }
+.wz-zebra > .wz-przycisk:not([aria-pressed="true"], [aria-current="page"], [aria-selected="true"], .wz-wybrany, .wz-pelny) { --p-tlo: var(--z-tlo); }
+.wz-zebra > .wz-karta { --k-tlo: var(--z-tlo); }
+/* Pas antyramy: w jasnym w barwie zebry (pas jest w barwie karty), w ciemnym zostaje jaśniejszy. Przełącznik idzie tymi samymi selektorami co motyw. */
+:root, .wz-jasny { --z-pas-karty: 100%; }
+@media (prefers-color-scheme: dark) { :root:not(.wz-jasny) { --z-pas-karty: 0%; } }
+.wz-ciemny { --z-pas-karty: 0%; }
+.wz-zebra > .wz-karta { --k-antyrama: color-mix(in srgb, var(--z-tlo) var(--z-pas-karty, 100%), var(--wz-antyrama)); }
 .wz-lista > [data-poziom="1"] { margin-inline-start: 16px; }
 .wz-lista > [data-poziom="2"] { margin-inline-start: 32px; }
 
@@ -589,7 +613,13 @@ button.wz-przelacznik:disabled { cursor: default; opacity: .45; }
    bez znaku zakazu. Zachowanie daje jezyk.js dzieciom pojemnika z data-przestaw. */
 .wz-przestawiany { position: relative; z-index: 10; scale: 1.1; outline: 2px solid var(--wz-akcent); outline-offset: 2px; cursor: move; transition: scale var(--wz-czas-wcisniecie); }
 .wz-przestawianie, .wz-przestawianie * { cursor: move; user-select: none; -webkit-user-select: none; }
-[data-przestaw] > * { -webkit-touch-callout: none; }
+[data-przestaw] > *, .wz-grupa-menu > * { -webkit-touch-callout: none; }
+/* Grupa (D-212): rzeczy upuszczone jedna na drugą chowają się pod kółkiem ⋯ na środku swojego miejsca w rzędzie, a kółko otwiera
+   małe menu z nimi, jedna pod drugą, równej szerokości. Cel upuszczenia rośnie i ma pierścień w akcencie, jak folder na iPhonie. */
+.wz-grupa { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.wz-grupa-menu { min-width: 160px; gap: 8px; padding: 8px; justify-items: stretch; }
+.wz-grupa-menu > * { margin: 0; }
+.wz-cel-grupy:not(.wz-grupa), .wz-grupa.wz-cel-grupy > .wz-kolko { scale: 1.06; outline: 2px solid var(--wz-akcent); outline-offset: 4px; transition: scale var(--wz-czas-wcisniecie); }
 /* Arkusz ruchomy (data-ruchomy): za górny pasek i uchwyt palec ciągnie, a nie przewija. Ukryte menu czeka na JezykWygladu.menu. */
 .wz-arkusz[data-ruchomy] > .gora, .wz-arkusz[data-ruchomy] .wz-uchwyt { touch-action: none; }
 .wz-menu[hidden] { display: none; }
